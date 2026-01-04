@@ -1,46 +1,62 @@
-# Getting Started with Create React App
+# Pokémon Explorer App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React application for exploring Pokémon, built as a submission for the Front-end Challenge. The app allows users to view a paginated list of Pokémon and navigate to a detailed view of each character.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **Pagination:** Browse through the extensive library of Pokémon using server-side pagination (via PokéAPI).
+- **Detailed View:** View individual Pokémon stats, abilities (distinguishing between hidden and normal), and high-quality official artwork.
+- **UI/UX Polish:** Interactive cards with hover effects, numbered avatars, and smooth transitions.
+- **Responsive Design:** Optimized for mobile, tablet, and desktop screens using Material UI grid system.
+- **Error Handling:** Graceful handling of API errors (404, 500) with a user-friendly "Retry" mechanism.
+- **Type Safety:** Fully typed with TypeScript for better code reliability.
 
-### `npm start`
+## 🛠 Tech Stack & Justification
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Per the challenge requirements, this project was bootstrapped with **Create React App** and uses **React** with **TypeScript**.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| Technology            | Reason for Choice                                                                                                                                                                                                                    |
+| :-------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Material UI (MUI)** | Chosen to align with the company's existing stack. It provides a robust system for responsive layout (`Grid`, `Container`) and pre-styled components (`Card`, `Pagination`), speeding up development while ensuring a polished look. |
+| **Axios**             | Used for HTTP requests. It offers automatic JSON transformation and better error handling syntax compared to the native `fetch` API.                                                                                                 |
+| **React Router v6**   | The standard solution for client-side routing in React, managing navigation between the List and Detail views.                                                                                                                       |
+| **PokéAPI**           | A free, open RESTful API used as the data source.                                                                                                                                                                                    |
 
-### `npm test`
+## ⚙️ Installation & Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1.  **Clone the repository:**
 
-### `npm run build`
+    ```bash
+    git clone https://github.com/Maichonok/pokemon-explorer.git
+    cd pokemon-explorer
+    ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2.  **Install dependencies:**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+    ```bash
+    npm install
+    ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3.  **Run the application:**
+    ```bash
+    npm start
+    ```
+    Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-### `npm run eject`
+## 📂 Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+The project follows a feature-based structure to ensure scalability and readability:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+```text
+src/
+├── components/    # Reusable UI components (ErrorView, etc.)
+├── pages/         # Main page views
+│   ├── PokemonList.tsx    # List logic + Pagination
+│   └── PokemonDetail.tsx  # Details logic + Navigation
+├── services/      # API calls and Axios configuration
+│   └── api.ts
+├── types/         # TypeScript interfaces and types
+│   └── index.ts
+├── App.tsx        # Route definitions
+└── index.tsx      # Entry point
+```
